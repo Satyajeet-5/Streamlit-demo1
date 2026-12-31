@@ -8,37 +8,6 @@ st.set_page_config(
     layout="wide"
 )
 
-st.markdown("""
-<style>
-
-.stApp {
-    background-color: #212121;
-    color: white;
-}
-
-section[data-testid="stSidebar"] {
-    background-color: #171717;
-}
-
-.block-container {
-    max-width: 850px;
-    padding-top: 3rem;
-    padding-bottom: 7rem;
-}
-
-.stButton button {
-    border-radius: 8px;
-    text-align: left;
-}
-
-[data-testid="stChatInput"] {
-    border-radius: 15px;
-}
-
-</style>
-""", unsafe_allow_html=True)
-
-
 # Initialize session state
 
 if "chats" not in st.session_state:
@@ -74,10 +43,7 @@ with st.sidebar:
 
     st.title("🤖 My AI")
 
-    if st.button(
-        "＋ New Chat",
-        use_container_width=True
-    ):
+    if st.button("＋ New Chat", use_container_width=True):
         create_chat()
         st.rerun()
 
