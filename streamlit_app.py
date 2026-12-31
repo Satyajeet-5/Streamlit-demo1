@@ -2,6 +2,8 @@
 import streamlit as st
 import uuid
 
+st.set_option("client.toolbarMode", "minimal")
+
 st.set_page_config(
     page_title="My AI",
     page_icon="🤖",
