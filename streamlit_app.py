@@ -1,111 +1,81 @@
 
 import streamlit as st
-import uuid
-
-st.set_option("client.toolbarMode", "minimal")
 
 st.set_page_config(
-    page_title="My AI",
-    page_icon="🤖",
+    page_title="AI Chatbot",
     layout="wide"
 )
 
-# Initialize session state
+# -------------------------
+# HEADER
+# -------------------------
 
-if "chats" not in st.session_state:
-    st.session_state.chats = {}
+with st.container():
 
-if "active_chat" not in st.session_state:
-    st.session_state.active_chat = None
+    col1, col2, col3 = st.columns([2, 2, 1])
 
+    with col1:
+        st.subheader("ChatGPT")
 
-# Create new chat
+    with col2:
+        model = st.selectbox(
+            "Model",
+            ["GPT Model", "Llama", "Gemma"],
+            label_visibility="collapsed"
+        )
 
-def create_chat():
+    with col3:
+        with st.popover("More"):
+            st.write("Settings")
+            st.write("Help")
 
-    chat_id = str(uuid.uuid4())
-
-    st.session_state.chats[chat_id] = {
-        "title": "New Chat",
-        "messages": []
-    }
-
-    st.session_state.active_chat = chat_id
-
-
-# Initialize first chat
-
-if not st.session_state.chats:
-    create_chat()
+st.divider()
 
 
-# Sidebar
+# -------------------------
+# BODY
+# -------------------------
 
-with st.sidebar:
+with st.container():
 
-    st.title("🤖 My AI")
+    # Conversation History
 
-    if st.button("＋ New Chat", use_container_width=True):
-        create_chat()
-        st.rerun()
+    with st.container(height=450):
 
-    st.divider()
+        with st.chat_message("user"):
+            st.write("Hello!")
 
-    st.subheader("Your Conversations")
+        with st.chat_message("assistant"):
+            st.write("Hello! How can I help you?")
 
-    for chat_id, chat in reversed(
-        list(st.session_state.chats.items())
-    ):
+        with st.chat_message("user"):
+            st.write("Explain Streamlit.")
 
-        if st.button(
-            chat["title"],
-            key=chat_id,
-            icon=":material/chat:",
-            use_container_width=True
-        ):
+        with st.chat_message("assistant"):
+            st.write(
+                "Streamlit is a Python framework "
+                "used to create interactive web applications."
+            )
 
-            st.session_state.active_chat = chat_id
-            st.rerun()
+    # Input Section
 
+    prompt = st.chat_input("Ask anything...")
 
-# Active conversation
+    if prompt:
 
-chat = st.session_state.chats[
-    st.session_state.active_chat
-]
+        with st.chat_message("user"):
+            st.write(prompt)
 
-
-# Main chat area
-
-if not chat["messages"]:
-
-    st.title("How can I help you today?")
-
-else:
-
-    st.title(chat["title"])
+        with st.chat_message("assistant"):
+            st.write("This is a sample AI response.")
 
 
-# Display messages
+# -------------------------
+# FOOTER
+# -------------------------
 
-for message in chat["messages"]:
+st.divider()
 
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
-
-
-# Chat input
-
-prompt = st.chat_input("Message My AI...")
-
-if prompt:
-
-    chat["messages"].append({
-        "role": "user",
-        "content": prompt
-    })
-
-    if chat["title"] == "New Chat":
-        chat["title"] = prompt[:35]
-
-    st.rerun()
+st.caption(
+    "AI can make mistakes. Check important information."
+)
