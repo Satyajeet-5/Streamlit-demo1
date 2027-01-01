@@ -35,7 +35,7 @@ with conversation:
 
 
 # Input Container
-with st.container():
+with st.bottom:
 
     prompt = st.chat_input("Ask anything...")
 
