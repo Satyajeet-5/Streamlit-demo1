@@ -5,6 +5,9 @@ st.set_page_config(
     layout="wide"
 )
 
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
 # Header Container
 with st.container():
 
@@ -20,22 +23,27 @@ with st.container():
         st.markdown("### My AI Assistant")
 
 
-# Conversation Area
-if "messages" not in st.session_state:
-    st.session_state.messages = []
+# Conversation Container
+conversation = st.container(height=500)
 
-for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
-        st.write(message["content"])
+with conversation:
+
+    for message in st.session_state.messages:
+
+        with st.chat_message(message["role"]):
+            st.write(message["content"])
 
 
-# Input Box (Automatically at bottom)
-prompt = st.chat_input("Ask anything...")
+# Input Container
+with st.container():
 
-if prompt:
-    st.session_state.messages.append({
-        "role": "user",
-        "content": prompt
-    })
+    prompt = st.chat_input("Ask anything...")
 
-    st.rerun()
+    if prompt:
+
+        st.session_state.messages.append({
+            "role": "user",
+            "content": prompt
+        })
+
+        st.rerun()
