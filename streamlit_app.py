@@ -51,14 +51,11 @@ with st.container(key="header"):
 
 
 # Conversation Container
-conversation = st.container(height=500)
-
-with conversation:
-
-    for message in st.session_state.messages:
-
-        with st.chat_message(message["role"]):
-            st.write(message["content"])
+# Main content
+with st.container(key="content"):
+    st.write("Conversation area")
+    st.chat_message("user").write("Hello!")
+    st.chat_message("assistant").write("How can I help?")
 
 
 # Input Container
