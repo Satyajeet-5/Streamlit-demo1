@@ -6,6 +6,12 @@ st.set_page_config(
     layout="wide"
 )
 
+# Initialize conversation history
+
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+
 # -------------------------
 # HEADER
 # -------------------------
@@ -27,7 +33,6 @@ with st.container():
     with col3:
         with st.popover("More"):
             st.write("Settings")
-            st.write("Help")
 
 st.divider()
 
@@ -42,20 +47,11 @@ with st.container():
 
     with st.container(height=450):
 
-        with st.chat_message("user"):
-            st.write("Hello!")
+        for message in st.session_state.messages:
 
-        with st.chat_message("assistant"):
-            st.write("Hello! How can I help you?")
+            with st.chat_message(message["role"]):
+                st.write(message["content"])
 
-        with st.chat_message("user"):
-            st.write("Explain Streamlit.")
-
-        with st.chat_message("assistant"):
-            st.write(
-                "Streamlit is a Python framework "
-                "used to create interactive web applications."
-            )
 
     # Input Section
 
@@ -63,11 +59,27 @@ with st.container():
 
     if prompt:
 
-        with st.chat_message("user"):
-            st.write(prompt)
+        # Store user message
 
-        with st.chat_message("assistant"):
-            st.write("This is a sample AI response.")
+        st.session_state.messages.append({
+            "role": "user",
+            "content": prompt
+        })
+
+        # Generate sample AI response
+
+        response = f"You said: {prompt}"
+
+        # Store AI response
+
+        st.session_state.messages.append({
+            "role": "assistant",
+            "content": response
+        })
+
+        # Refresh application
+
+        st.rerun()
 
 
 # -------------------------
@@ -76,6 +88,4 @@ with st.container():
 
 st.divider()
 
-st.caption(
-    "AI can make mistakes. Check important information."
-)
+st.caption("AI can make mistakes. Check important information.")
