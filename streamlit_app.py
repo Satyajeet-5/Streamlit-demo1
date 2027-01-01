@@ -1,7 +1,6 @@
 
 import streamlit as st
 import pandas as pd
-import matplotlib.pyplot as plt
 
 st.set_page_config(
     page_title="Streamlit Display Components",
@@ -172,57 +171,10 @@ st.area_chart(
 
 
 # --------------------------------
-# 9. MATPLOTLIB
+# 9. GRAPHVIZ
 # --------------------------------
 
-st.header("9. Matplotlib Rendering")
-
-fig, ax = plt.subplots()
-
-ax.plot(
-    [1, 2, 3, 4, 5],
-    [10, 20, 15, 30, 25]
-)
-
-ax.set_title("Sample Line Graph")
-ax.set_xlabel("X Axis")
-ax.set_ylabel("Y Axis")
-
-st.pyplot(fig)
-
-plt.close(fig)
-
-
-# --------------------------------
-# 10. PLOTLY
-# --------------------------------
-
-st.header("10. Plotly Rendering")
-
-try:
-    import plotly.express as px
-
-    fig = px.bar(
-        x=["Python", "Java", "C++"],
-        y=[80, 60, 40],
-        labels={
-            "x": "Language",
-            "y": "Popularity"
-        },
-        title="Programming Languages"
-    )
-
-    st.plotly_chart(fig)
-
-except ImportError:
-    st.info("Install Plotly using pip install plotly")
-
-
-# --------------------------------
-# 11. GRAPHVIZ
-# --------------------------------
-
-st.header("11. Graphviz Rendering")
+st.header("9. Graphviz Rendering")
 
 graph = """
 digraph {
@@ -236,10 +188,10 @@ st.graphviz_chart(graph)
 
 
 # --------------------------------
-# 12. VEGA-LITE
+# 10. VEGA-LITE
 # --------------------------------
 
-st.header("12. Vega-Lite Rendering")
+st.header("10. Vega-Lite Rendering")
 
 vega_data = pd.DataFrame({
     "Language": ["Python", "Java", "C++"],
