@@ -1,44 +1,38 @@
 import streamlit as st
 
-# HEADER
-st.title("My Application")
+st.set_page_config(
+    page_title="My AI Assistant",
+    layout="wide"
+)
 
-col1, col2, col3 = st.columns(3)
+# Header Container
+with st.container():
 
-with col1:
-    st.write("Home")
+    col1, col2 = st.columns([0.5, 5])
 
-with col2:
-    st.write("About")
+    with col1:
+        st.image("logo.png", width=40)
 
-with col3:
-    st.write("Contact")
+    with col2:
+        st.markdown("### My AI Assistant")
 
-st.divider()
 
-# MAIN CONTENT / BODY
-st.header("Main Content")
+# Main Content Container
+with st.container():
 
-col1, col2 = st.columns(2)
+    # Conversation Area
+    with st.container():
 
-with col1:
-    st.subheader("Input Section")
-    st.text_input("Enter Name")
+        st.chat_message("user").write(
+            "Explain artificial intelligence."
+        )
 
-with col2:
-    st.subheader("Output Section")
-    st.write("Output will appear here")
+        st.chat_message("assistant").write(
+            "Artificial intelligence is a branch of computer science."
+        )
 
-st.divider()
+    # Input Area
+    prompt = st.chat_input("Ask anything...")
 
-# FOOTER
-col1, col2, col3 = st.columns(3)
-
-with col1:
-    st.write("About Us")
-
-with col2:
-    st.write("Contact Us")
-
-with col3:
-    st.write("© 2027 My Application")
+    if prompt:
+        st.chat_message("user").write(prompt)
