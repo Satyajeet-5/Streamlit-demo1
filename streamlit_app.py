@@ -2,90 +2,67 @@
 import streamlit as st
 
 st.set_page_config(
-    page_title="AI Chatbot",
+    page_title="Markdown Chatbot",
     layout="wide"
 )
 
-# Initialize conversation history
+st.title("AI Chatbot")
 
-if "messages" not in st.session_state:
-    st.session_state.messages = []
+# User message
+with st.chat_message("user"):
+    st.markdown("Explain Python with an example.")
 
+# AI response
+response = """
+# Python Programming Language
 
-# -------------------------
-# HEADER
-# -------------------------
+Python is a **high-level programming language**.
+It is widely used in AI, machine learning and web development.
 
-with st.container():
+## Features of Python
 
-    col1, col2, col3 = st.columns([2, 2, 1])
+- Easy to learn
+- Open source
+- Object-oriented
+- Large library ecosystem
 
-    with col1:
-        st.subheader("ChatGPT")
+## Python Code Example
 
-    with col2:
-        model = st.selectbox(
-            "Model",
-            ["GPT Model", "Llama", "Gemma"],
-            label_visibility="collapsed"
-        )
+Here is a simple Python program:
 
-    with col3:
-        with st.popover("More"):
-            st.write("Settings")
+```python
+name = "Rahul"
+age = 22
 
-st.divider()
+print("Name:", name)
+print("Age:", age)
+```
 
+## Expected Output
 
-# -------------------------
-# BODY
-# -------------------------
+```text
+Name: Rahul
+Age: 22
+```
 
-with st.container():
+## Comparison Table
 
-    # Conversation History
+| Feature | Description |
+|---|---|
+| Language | Python |
+| Type | High-level |
+| Application | AI, Web Development |
 
-    with st.container(height=450):
+## Mathematical Expression
 
-        for message in st.session_state.messages:
+The area of a rectangle is:
 
-            with st.chat_message(message["role"]):
-                st.write(message["content"])
+$$
+Area = Length \\times Width
+$$
 
+**Conclusion:** Python is a versatile programming language.
+"""
 
-    # Input Section
-
-    prompt = st.chat_input("Ask anything...")
-
-    if prompt:
-
-        # Store user message
-
-        st.session_state.messages.append({
-            "role": "user",
-            "content": prompt
-        })
-
-        # Generate sample AI response
-
-        response = f"You said: {prompt}"
-
-        # Store AI response
-
-        st.session_state.messages.append({
-            "role": "assistant",
-            "content": response
-        })
-
-        # Refresh application
-
-        st.rerun()
-
-
-# -------------------------
-# FOOTER
-# -------------------------
-
-st.divider()
-
-st.caption("AI can make mistakes. Check important information.")
+with st.chat_message("assistant"):
+    st.markdown(response)
