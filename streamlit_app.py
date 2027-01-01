@@ -53,7 +53,7 @@ with st.container(key="header"):
 # Conversation Container
 # Main content
 with st.container(key="content"):
-    st.write("Conversation area")
+    #st.write("Conversation area")
     st.chat_message("user").write("Hello!")
     st.chat_message("assistant").write("How can I help?")
 
