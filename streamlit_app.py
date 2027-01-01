@@ -9,7 +9,34 @@ if "messages" not in st.session_state:
     st.session_state.messages = []
 
 # Header Container
-with st.container():
+st.markdown("""
+<style>
+/* Remove top spacing */
+.block-container {
+    padding-top: 0rem;
+}
+
+/* Header */
+.st-key-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    background: var(--background-color);
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--secondary-background-color);
+}
+
+/* Main content spacing */
+.st-key-content {
+    padding-top: 65px;
+}
+</style>
+""", unsafe_allow_html=True)
+
+# Header
+with st.container(key="header"):
 
     col1, col2 = st.columns([0.5, 5])
 
