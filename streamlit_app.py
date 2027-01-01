@@ -1,24 +1,44 @@
 
 import streamlit as st
 
-st.title("My Chatbot")
+st.set_page_config(layout="wide")
+
+# Sidebar
+with st.sidebar:
+
+    st.title("My Chatbot")
+
+    if st.button("＋ New Chat", use_container_width=True):
+        st.session_state.messages = []
+        st.rerun()
+
+    st.divider()
+
+    st.subheader("Recent Chats")
+
+    st.button("Chat 1", use_container_width=True)
+    st.button("Chat 2", use_container_width=True)
+    st.button("Chat 3", use_container_width=True)
+
+    st.divider()
+
+    st.button("⚙️ Settings", use_container_width=True)
+
+
+# Main Chat Area
+st.title("Chatbot")
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-# Display existing conversations
+# Display conversations
 for message in st.session_state.messages:
 
-    if message["role"] == "user":
-        with st.chat_message("user"):
-            st.markdown(message["content"])
+    with st.chat_message(message["role"], width="stretch"):
+        st.markdown(message["content"])
 
-    elif message["role"] == "assistant":
-        with st.chat_message("assistant"):
-            st.markdown(message["content"])
-
-# User input
-prompt = st.chat_input("Ask anything...")
+# Chat input
+prompt = st.chat_input("Ask anything...", width="stretch")
 
 if prompt:
 
@@ -27,7 +47,7 @@ if prompt:
         "content": prompt
     })
 
-    response = "Hello! How can I help you?"
+    response = "This is the AI response."
 
     st.session_state.messages.append({
         "role": "assistant",
