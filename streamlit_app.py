@@ -5,36 +5,37 @@ st.set_page_config(
     layout="wide"
 )
 
-logo_url = "https://cdn-icons-png.flaticon.com/512/4712/4712109.png"
-
 # Header Container
 with st.container():
 
     col1, col2 = st.columns([0.5, 5])
 
     with col1:
-        st.image(logo_url, width=40)
+        st.image(
+            "https://cdn-icons-png.flaticon.com/512/4712/4712109.png",
+            width=40
+        )
 
     with col2:
         st.markdown("### My AI Assistant")
 
 
-# Main Content Container
-with st.container():
+# Conversation Area
+if "messages" not in st.session_state:
+    st.session_state.messages = []
 
-    # Conversation Area
-    with st.container():
+for message in st.session_state.messages:
+    with st.chat_message(message["role"]):
+        st.write(message["content"])
 
-        st.chat_message("user").write(
-            "Explain artificial intelligence."
-        )
 
-        st.chat_message("assistant").write(
-            "Artificial intelligence is a branch of computer science."
-        )
+# Input Box (Automatically at bottom)
+prompt = st.chat_input("Ask anything...")
 
-    # Input Area
-    prompt = st.chat_input("Ask anything...")
+if prompt:
+    st.session_state.messages.append({
+        "role": "user",
+        "content": prompt
+    })
 
-    if prompt:
-        st.chat_message("user").write(prompt)
+    st.rerun()
